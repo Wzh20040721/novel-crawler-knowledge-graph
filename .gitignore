@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+myenv/
+
+# 小说原文与爬取产物（较大，且受版权保护，不纳入仓库）
+*.csv
+*.txt
+data/
+chapters_graphs/
+chapters_graphs_corrected/
+correction_history.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

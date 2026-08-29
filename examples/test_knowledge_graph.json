@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "entities_count": 14,
+    "relations_count": 12
+  },
+  "entities": [
+    {
+      "name": "克莱恩·莫雷蒂",
+      "type": "DEFAULT"
+    },
+    {
+      "name": "邓恩队长",
+      "type": "PERSON"
+    },
+    {
+      "name": "倒吊人阿尔杰",
+      "type": "DEFAULT"
+    },
+    {
+      "name": "廷根市",
+      "type": "LOCATION"
+    },
+    {
+      "name": "值夜者小队",
+      "type": "ORGANIZATION"
+    },
+    {
+      "name": "因斯·赞格威尔",
+      "type": "DEFAULT"
+    },
+    {
+      "name": "廷根市政府",
+      "type": "LOCATION"
+    },
+    {
+      "name": "班森",
+      "type": "PERSON"
+    },
+    {
+      "name": "塔罗会",
+      "type": "ORGANIZATION"
+    },
+    {
+      "name": "正义小姐奥黛丽",
+      "type": "DEFAULT"
+    },
+    {
+      "name": "梅丽莎",
+      "type": "PERSON"
+    },
+    {
+      "name": "伦纳德",
+      "type": "PERSON"
+    },
+    {
+      "name": "愚者",
+      "type": "PERSON"
+    },
+    {
+      "name": "技术学院",
+      "type": "ORGANIZATION"
+    }
+  ],
+  "relations": [
+    {
+      "source": "班森",
+      "target": "廷根市政府",
+      "type": "工作于"
+    },
+    {
+      "source": "克莱恩·莫雷蒂",
+      "target": "值夜者小队",
+      "type": "加入"
+    },
+    {
+      "source": "值夜者小队",
+      "target": "因斯·赞格威尔",
+      "type": "是敌人"
+    },
+    {
+      "source": "克莱恩·莫雷蒂",
+      "target": "伦纳德",
+      "type": "与...一起对抗"
+    },
+    {
+      "source": "克莱恩·莫雷蒂",
+      "target": "邓恩队长",
+      "type": "与...一起对抗"
+    },
+    {
+      "source": "克莱恩·莫雷蒂",
+      "target": "塔罗会",
+      "type": "加入"
+    },
+    {
+      "source": "克莱恩·莫雷蒂",
+      "target": "正义小姐奥黛丽",
+      "type": "认识于"
+    },
+    {
+      "source": "克莱恩·莫雷蒂",
+      "target": "因斯·赞格威尔",
+      "type": "追查"
+    },
+    {
+      "source": "梅丽莎",
+      "target": "技术学院",
+      "type": "是学生"
+    },
+    {
+      "source": "克莱恩·莫雷蒂",
+      "target": "廷根市",
+      "type": "生活在"
+    },
+    {
+      "source": "克莱恩·莫雷蒂",
+      "target": "倒吊人阿尔杰",
+      "type": "认识于"
+    },
+    {
+      "source": "克莱恩·莫雷蒂",
+      "target": "愚者",
+      "type": "获得身份"
+    }
+  ]
+}
