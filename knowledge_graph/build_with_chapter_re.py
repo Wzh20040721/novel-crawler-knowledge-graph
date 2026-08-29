@@ -10,6 +10,9 @@ from kg_gen import KGGen
 from typing import List, Dict, Set, Tuple
 from collections import defaultdict
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+
 
 class IncrementalKnowledgeGraphWithCorrection:
     def __init__(self, model_name="qwen2.5:7b-instruct-q4_0"):
@@ -560,8 +563,8 @@ def main():
     )
 
     builder.process_novel_incremental(
-        file_path="诡秘之主.txt",
-        output_dir="chapters_graphs_corrected",
+        file_path=os.path.join(DATA_DIR, "诡秘之主.txt"),
+        output_dir=os.path.join(BASE_DIR, "chapters_graphs_corrected"),
         start_chapter=1,
         end_chapter=269,  # 测试前20章
         chunk_size=5000,

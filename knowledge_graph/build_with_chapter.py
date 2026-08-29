@@ -13,6 +13,9 @@ from kg_gen import KGGen
 from typing import List, Dict
 import re
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+
 
 class IncrementalKnowledgeGraph:
     def __init__(self, model_name="qwen2.5:7b-instruct-q4_0"):
@@ -377,8 +380,8 @@ def main():
 
     # 处理小说
     builder.process_novel_incremental(
-        file_path="诡秘之主2.txt",
-        output_dir="chapters_graphs",
+        file_path=os.path.join(DATA_DIR, "诡秘之主.txt"),
+        output_dir=os.path.join(BASE_DIR, "chapters_graphs"),
         start_chapter=1,  # 从第1章开始
         end_chapter=10,  # 只处理前10章（测试用）
         chunk_size=2000

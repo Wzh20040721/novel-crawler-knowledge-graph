@@ -1,7 +1,10 @@
+import os
 import csv
 
-CSV_PATH = r'd:\IntrestingProgrem\biquge\guimizhizhu\guimi_cleaned.csv'
-TXT_PATH = r'd:\IntrestingProgrem\biquge\guimizhizhu\诡秘之主2.txt'
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+CSV_PATH = os.path.join(DATA_DIR, "guimi_cleaned.csv")
+TXT_PATH = os.path.join(DATA_DIR, "诡秘之主.txt")
 
 def main():
     with open(CSV_PATH, 'r', encoding='utf-8-sig') as f:

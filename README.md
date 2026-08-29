@@ -35,6 +35,8 @@ novel-crawler-knowledge-graph/
 └── .gitignore
 ```
 
+> `data/` 目录为运行时生成（存放抓取的小说文本、清洗结果等），已加入 `.gitignore`，不随仓库分发。
+
 ---
 
 ## 工作原理
@@ -115,41 +117,37 @@ pip install -r requirements.txt
 
 ### 第一步：抓取小说原文
 
-在项目根目录依次运行：
+所有脚本会通过自身路径定位到仓库根目录下的 `data/` 文件夹（不存在会自动创建），因此从任意目录运行都可以：
 
 ```bash
-cd crawler
+# 1. 获取章节目录，生成 data/guimi.csv
+python crawler/get_list.py
 
-# 1. 获取章节目录，生成 guimi.csv
-python get_list.py
+# 2. 抓取正文（异步版更快；同步版用 crawler/get_content.py）
+python crawler/get_content_async.py
 
-# 2. 抓取正文（异步版更快；同步版用 get_content.py）
-python get_content_async.py
+# 3. 清洗水印 → 生成 data/guimi_cleaned.csv
+python crawler/clean_marks.py
 
-# 3. 清洗水印 → 生成 guimi_cleaned.csv
-python clean_marks.py
-
-# 4. 合并为纯文本
-python merge_to_txt.py
+# 4. 合并为纯文本 → 生成 data/诡秘之主.txt
+python crawler/merge_to_txt.py
 ```
 
-> 提示：部分脚本里写死了本地绝对路径（如 `d:\IntrestingProgrem\...\guimi.csv`），请按自己的目录调整后再运行。
+> 也可以先 `cd crawler` 再直接 `python get_list.py`，脚本同样会定位到仓库根目录的 `data/`。
 
 ### 第二步：构建知识图谱
 
-确保 Ollama 已启动且已拉取模型，然后在 `knowledge_graph/` 下运行：
+确保 Ollama 已启动且已拉取模型，并且 `data/诡秘之主.txt` 已由第一步生成，然后运行：
 
 ```bash
-cd knowledge_graph
+# 单次构建（读取 data/诡秘之主.txt，输出 data/诡秘之主.html 和 .json）
+python knowledge_graph/knowledge_graph.py
 
-# 单次构建（短文本测试 / 整段文本）
-python knowledge_graph.py
+# 按章节增量构建（输出到仓库根目录 chapters_graphs/）
+python knowledge_graph/build_with_chapter.py
 
-# 按章节增量构建
-python build_with_chapter.py
-
-# 增量构建 + 回溯修正
-python build_with_chapter_re.py
+# 增量构建 + 回溯修正（输出到仓库根目录 chapters_graphs_corrected/）
+python knowledge_graph/build_with_chapter_re.py
 ```
 
 输出结果：

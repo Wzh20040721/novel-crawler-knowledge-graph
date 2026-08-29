@@ -3,10 +3,15 @@
 修复：直接打印 relation 对象的类型和内容
 """
 
+import os
+
 from kg_gen import KGGen
 import networkx as nx
 from pyvis.network import Network
 import json
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
 
 
 class LocalKnowledgeGraph:
@@ -370,11 +375,11 @@ def process_long_text():
     print("长文本处理模式")
     print("=" * 60)
 
-    text_file = "诡秘之主.txt"
+    text_file = os.path.join(DATA_DIR, "诡秘之主.txt")
     kg_builder = LocalKnowledgeGraph(model_name="qwen2.5:7b-instruct-q4_0")
     kg_builder.build_from_file(text_file, chunk_size=2000)
-    kg_builder.visualize("诡秘之主.html")
-    kg_builder.export_json("诡秘之主.json")
+    kg_builder.visualize(os.path.join(DATA_DIR, "诡秘之主.html"))
+    kg_builder.export_json(os.path.join(DATA_DIR, "诡秘之主.json"))
 
     print("\n✓ 完成！")
 

@@ -2,8 +2,11 @@ import asyncio
 import aiohttp
 import csv
 import json
+import os
 
-CSV_PATH = r'd:\IntrestingProgrem\biquge\guimizhizhu\guimi.csv'
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+CSV_PATH = os.path.join(DATA_DIR, "guimi.csv")
 API_URL = 'https://apibi.cc/api/chapter'
 BOOK_ID = "583"
 CONCURRENCY = 5  # 并发数，降低避免被限流

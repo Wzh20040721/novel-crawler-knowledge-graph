@@ -1,5 +1,9 @@
+import os
 import re
 import pandas as pd
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
 
 
 def clean_watermarks_final(text):
@@ -20,8 +24,8 @@ def clean_watermarks_final(text):
 
 
 # ===== 处理CSV文件 =====
-df = pd.read_csv('guimi.csv')
+df = pd.read_csv(os.path.join(DATA_DIR, 'guimi.csv'))
 df['content'] = df['content'].apply(clean_watermarks_final)
-df.to_csv('guimi_cleaned.csv', index=False, encoding='utf-8-sig')
+df.to_csv(os.path.join(DATA_DIR, 'guimi_cleaned.csv'), index=False, encoding='utf-8-sig')
 
 print("清理完成！")

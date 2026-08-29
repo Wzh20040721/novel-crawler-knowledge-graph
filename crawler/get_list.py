@@ -1,5 +1,10 @@
+import os
 import requests
 import csv
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+os.makedirs(DATA_DIR, exist_ok=True)
 
 url = 'https://apibi.cc/api/booklist'
 params = {
@@ -10,7 +15,7 @@ response = requests.get(url,params=params)
 list = response.json()['list']
 print(len(list))
 
-with open('guimi.csv', 'w', newline='',encoding='utf-8') as f:
+with open(os.path.join(DATA_DIR, 'guimi.csv'), 'w', newline='', encoding='utf-8') as f:
     # 首先写表头【目录，chapterid，小说内容】
     header = ['list','chapterid','content']
     # 创建CSV写入对象

@@ -1,8 +1,11 @@
+import os
 import requests
 import csv
 import time
 
-CSV_PATH = r'd:\IntrestingProgrem\biquge\guimizhizhu\guimi.csv'
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+CSV_PATH = os.path.join(DATA_DIR, "guimi.csv")
 API_URL = 'https://apibi.cc/api/chapter'
 BOOK_ID = "583"
 
